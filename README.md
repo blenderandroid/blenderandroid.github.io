@@ -11,6 +11,35 @@ Unofficial. Not affiliated with or endorsed by the Blender Foundation.
 Python 3.6 or newer. Nothing else: the generator uses the standard library
 only, so there is no `pip install`, no virtualenv and no lockfile to maintain.
 
+## Quick reference
+
+The two things you actually do. Everything below this section explains them.
+
+**A new release is out**
+
+```bash
+git pull
+python tools/build.py import <release url>   # reads tag, sizes, links, checksum
+python tools/edit.py                         # fix the title and summary, write it, save
+python tools/build.py refresh                # bring the download counts up to date
+git add -A && git commit -m "Add <release>" && git push
+```
+
+**Changing something already on the site**
+
+```bash
+git pull
+python tools/edit.py                         # posts, landing page wording, pages
+git add -A && git commit -m "..." && git push
+```
+
+Add `python tools/build.py refresh` before the commit whenever the download
+figures matter; they are frozen at import time and drift low otherwise.
+
+Both flows can be done entirely in the editor, including adding and deleting
+posts, if you would rather not touch the command line at all. See
+[Everything, from the editor](#everything-from-the-editor).
+
 ## The workflow
 
 Everything starts from a clone. There is no install step.
