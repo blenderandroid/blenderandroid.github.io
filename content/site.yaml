@@ -66,6 +66,8 @@ install_steps:
 tracks:
   main:
     name: Wide support
+    status: Alpha 4
+    released: false
     repo: simfeo/blender
     repo_url: https://github.com/simfeo/blender
     releases_url: https://github.com/simfeo/blender/releases
@@ -84,18 +86,22 @@ tracks:
         text: Tested on Galaxy Tab S7 FE, Galaxy S22 Ultra and a Mali-G57 MC2.
   s24:
     name: Everything on
+    status: Stable 5.3.0
+    released: true
     repo: Wanderson-Magalhaes/blender_for_android
     repo_url: https://github.com/Wanderson-Magalhaes/blender_for_android
     releases_url: https://github.com/Wanderson-Magalhaes/blender_for_android/releases
     lede: >
       A fork of the upstream port that enables as much as it can and tunes the
-      touch interface for one device. Developed and tested on a Galaxy S24
-      Ultra only.
+      touch interface for one device. Now built from Blender's own 5.3.0
+      release rather than a preview, and tested on a Galaxy S24 Ultra.
     points:
-      - lead: Native audio.
-        text: Timeline audio, sound strips and speaker objects play through the phone or headphones.
-      - lead: Tool variants on long press.
-        text: Hold a tool to reach Select Box, Circle, Lasso and the rest of its group.
+      - lead: Built from Blender 5.3.0 final.
+        text: The same source commit the Blender Foundation released, not a beta snapshot. The build itself is still unofficial.
+      - lead: Keyboards and native audio.
+        text: Bluetooth and USB keyboards work, and timeline audio plays through the phone or headphones.
+      - lead: KTX2 textures and Gaussian splats.
+        text: glTF and GLB import and export with Basis Universal textures, and splat scenes import.
       - lead: Phone-sized chrome.
         text: Menus, headers, toolbars and the properties column are enlarged for fingers.
       - lead: ""

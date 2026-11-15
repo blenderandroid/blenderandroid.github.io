@@ -21,6 +21,8 @@ import os
 import re
 import shutil
 import sys
+import time
+import subprocess
 import urllib.error
 import urllib.request
 
@@ -776,14 +778,21 @@ def builds_section(site, latest, updates):
             stats.append(("Downloads", "{:,}".format(total)))
         foot = "".join('<div class="stat">%s<b>%s</b></div>' % (_esc(k), _esc(v))
                        for k, v in stats)
+        # the two tracks no longer share a maturity, so each card states its own
+        status = track.get("status", "")
+        status_html = ""
+        if status:
+            kind = "rel" if track.get("released") else "pre"
+            status_html = '<span class="status status--%s">%s</span>' % (kind, _esc(status))
         cards.append("""
       <article class="track">
-        <h3>%(name)s</h3>
+        <h3>%(name)s%(status)s</h3>
         <div class="who">%(who)s</div>
         <p class="lede">%(lede)s</p>
         <ul>%(bullets)s</ul>
         <div class="foot">%(foot)s</div>
       </article>""" % {
+            "status": status_html,
             "name": _esc(track["name"]),
             "who": _esc("%s &middot; %s" % (track["repo"], u.tag if u else "")).replace(
                 "&amp;middot;", "&middot;"),
@@ -805,6 +814,19 @@ def builds_section(site, latest, updates):
 """ % {"cards": "".join(cards), "lede": _esc(site.get("builds_lede", ""))}
 
 
+def button_label(asset, track, clashes):
+    """Keep every download button tellable apart, in as few words as possible.
+
+    Where two tracks ship the same label, the maturity is both shorter than the
+    track name and the thing a visitor is actually choosing between.
+    """
+    label = (asset.get("label") or "build").strip()
+    if label.lower() not in clashes:
+        return label
+    status = (track.get("status") or "").split()
+    return "%s, %s" % (label, status[0] if status else track.get("name", ""))
+
+
 def file_rows(site, latest, depth=0):
     rows = []
     order = list(site.get("tracks", {}).items())
@@ -817,6 +839,14 @@ def file_rows(site, latest, depth=0):
             files.append((track, u, a))
     # smallest first: the recommended starting point leads
     files.sort(key=lambda f: int(f[2].get("bytes") or 0))
+
+    # Two tracks can ship the same label, and then every button reads "Get Full".
+    # Where that happens, name the track so the buttons stay tellable apart.
+    seen = {}
+    for _t, _u, a in files:
+        key = (a.get("label") or "").strip().lower()
+        seen[key] = seen.get(key, 0) + 1
+    clashes = {k for k, n in seen.items() if n > 1}
     for idx, (track, u, a) in enumerate(files):
         sha = a.get("sha256") or ""
         if sha:
@@ -841,7 +871,7 @@ def file_rows(site, latest, depth=0):
             "meta": "".join("<span>%s</span>" % m for m in meta),
             "primary": primary,
             "url": html.escape(a.get("url") or u.release_url, quote=True),
-            "label": _esc("Get %s" % a.get("label", "build")),
+            "label": _esc("Get %s" % button_label(a, track, clashes)),
             "dl": ICON_DL,
             "hash": hash_html,
         })
@@ -1258,21 +1288,64 @@ GH_REPO = re.compile(r"github\.com/([^/]+)/([^/]+)/?$")
 SHA_LINE = re.compile(r"\b([0-9a-f]{64})\b")
 
 
-def fetch_json(url):
-    req = urllib.request.Request(url, headers={
+def fetch_json(url, attempts=3):
+    """Read JSON from the GitHub API.
+
+    This machine's Python certificate store fails intermittently with
+    CERTIFICATE_VERIFY_FAILED while curl on the same box succeeds, so a
+    transient TLS error is retried and then handed to curl rather than
+    reported as if GitHub were down.
+    """
+    headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": "blenderandroid-site-build",
-    })
+    }
     token = os.environ.get("GITHUB_TOKEN")
     if token:
-        req.add_header("Authorization", "Bearer %s" % token)
+        headers["Authorization"] = "Bearer %s" % token
+
+    last = None
+    for attempt in range(attempts):
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = ""
+            try:
+                detail = exc.read().decode("utf-8", "replace")[:200]
+            except Exception:
+                pass
+            if exc.code == 403:
+                raise ContentError(
+                    "GitHub rate limit reached. Set GITHUB_TOKEN and retry.")
+            if exc.code == 404:
+                raise ContentError("No release found at that URL.")
+            raise ContentError("GitHub returned %s. %s" % (exc.code, detail))
+        except urllib.error.URLError as exc:
+            last = exc.reason
+            if attempt + 1 < attempts:
+                time.sleep(1.5 * (attempt + 1))
+
+    data = _fetch_json_curl(url, headers)
+    if data is not None:
+        return data
+    raise ContentError("Could not reach GitHub: %s" % last)
+
+
+def _fetch_json_curl(url, headers):
+    curl = shutil.which("curl")
+    if not curl:
+        return None
+    cmd = [curl, "-sSL", "--max-time", "30"]
+    for k, v in headers.items():
+        cmd += ["-H", "%s: %s" % (k, v)]
+    cmd.append(url)
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        sys.exit("GitHub returned %s for %s\n%s" % (exc.code, url, exc.read()[:400]))
-    except urllib.error.URLError as exc:
-        sys.exit("could not reach GitHub: %s" % exc.reason)
+        out = subprocess.run(cmd, capture_output=True, timeout=60).stdout
+        return json.loads(out.decode("utf-8"))
+    except Exception:
+        return None
 
 
 def label_for(name):
@@ -1404,6 +1477,77 @@ class _Args(object):
         self.__dict__.update(kw)
 
 
+DOWNLOADS_LINE = re.compile(r"^(\s*)downloads:\s*\d+\s*$")
+ASSET_NAME_LINE = re.compile(r"^\s*-\s*name:\s*(.+?)\s*$")
+
+
+def refresh_downloads(quiet=False):
+    """Re-read download counts from GitHub and write them into the frontmatter.
+
+    Counts are captured when a release is imported and then never move, so a
+    site that has been up for months publishes numbers that are badly low.
+    This touches the download lines and nothing else.
+    """
+    site = load_site()
+    tracks = site.get("tracks", {})
+
+    # one request per repository, not one per release
+    live = {}
+    for tid, track in tracks.items():
+        repo = track.get("repo")
+        if not repo:
+            continue
+        if not quiet:
+            print("fetching %s" % repo)
+        data = fetch_json("https://api.github.com/repos/%s/releases?per_page=100" % repo)
+        for rel in data:
+            for a in rel.get("assets", []):
+                live[(rel.get("tag_name"), a["name"])] = a.get("download_count", 0)
+
+    changed, total_before, total_after = [], 0, 0
+    for u in load_updates():
+        with open(u.path, encoding="utf-8") as fh:
+            lines = fh.read().replace("\r\n", "\n").split("\n")
+
+        current, touched = None, False
+        for i, line in enumerate(lines):
+            m = ASSET_NAME_LINE.match(line)
+            if m:
+                current = m.group(1)
+                continue
+            d = DOWNLOADS_LINE.match(line)
+            if d and current is not None:
+                new = live.get((u.tag, current))
+                if new is None:
+                    continue
+                old = int(line.split(":")[1])
+                total_before += old
+                total_after += new
+                if new != old:
+                    lines[i] = "%sdownloads: %d" % (d.group(1), new)
+                    touched = True
+                    changed.append((current, old, new))
+
+        if touched:
+            with open(u.path, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write("\n".join(lines))
+
+    if not quiet:
+        for name, old, new in changed:
+            print("  %-44s %6d -> %6d" % (name[:44], old, new))
+        print("\n  %d file(s) updated, total %d -> %d"
+              % (len({c[0] for c in changed}), total_before, total_after))
+    return changed
+
+
+def cmd_refresh(args):
+    try:
+        refresh_downloads()
+    except ContentError as exc:
+        sys.exit(str(exc))
+    print("\nNow run: python tools/build.py")
+
+
 def cmd_import(args):
     try:
         path, slug, warnings = import_release(args.url, args.track, args.title,
@@ -1421,6 +1565,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd")
 
     sub.add_parser("build", help="regenerate the site (default)")
+    sub.add_parser("refresh", help="re-read download counts from GitHub")
 
     p_new = sub.add_parser("new", help="scaffold an update or an announcement")
     p_new.add_argument("--track", default="", help="track id from site.yaml; omit for an announcement")
@@ -1440,6 +1585,8 @@ def main():
         cmd_new(args)
     elif args.cmd == "import":
         cmd_import(args)
+    elif args.cmd == "refresh":
+        cmd_refresh(args)
     else:
         cmd_build(args)
 

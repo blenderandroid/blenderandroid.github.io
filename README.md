@@ -37,9 +37,10 @@ Then, in the browser:
 - **Changing wording on the site.** Landing page, edit the fields, save.
 - **Removing a post or page.** Hover its row, Delete, confirm.
 
-Then commit and push:
+Then refresh the download figures and publish:
 
 ```bash
+python tools/build.py refresh
 git add -A && git commit -m "Add alpha 4" && git push
 ```
 
@@ -124,6 +125,23 @@ Override with `--track`, the title with `--title`, and overwrite an existing
 file with `--force`.
 
 Set `GITHUB_TOKEN` in the environment if you hit the anonymous rate limit.
+
+### `python tools/build.py refresh`
+
+Re-reads the download count of every release from GitHub and writes it back
+into `content/updates/*.md`. Nothing else in those files is touched.
+
+Counts are captured when a release is imported and then never move on their
+own, so a site that has been up for a few months publishes numbers that are
+far too low. Run this before publishing and the figures are correct as of that
+commit:
+
+```bash
+python tools/build.py refresh
+python tools/build.py
+```
+
+It makes one request per repository, not one per release.
 
 ### `python tools/build.py new`
 
