@@ -25,8 +25,9 @@ builds_lede: >
   the better one. Pick the trade that matches your device.
 
 download_lede: >
-  Wide support ships a single full APK. It runs on low-memory devices too,
-  it just takes more storage.
+  Start with the regular APK. The Turnip one is for Adreno devices only, and
+  only if the regular APK misbehaves: the regular build already carries many
+  workarounds for Adreno driver bugs.
 
 updates_lede: >
   What changed, why it was broken, and what is still known to be wrong.
@@ -82,6 +83,8 @@ tracks:
         text: Modifier wheel, Quick Favorites and multi-finger gestures, with a toggle for whether fingers draw or navigate.
       - lead: Runs on more GPUs.
         text: Fixes for Adreno 740, PowerVR and Vulkan 1.1 drivers, and smaller memory limits for 4 GB devices.
+      - lead: A Turnip fallback for Adreno.
+        text: Carries Mesa's open Adreno driver, for devices where the regular APK misbehaves.
       - lead: ""
         text: Tested on Galaxy S22 Ultra, Galaxy S23, Galaxy Tab S8 FE and Pixel 11 Pro.
   s24:

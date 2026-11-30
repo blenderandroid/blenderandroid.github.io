@@ -12,13 +12,13 @@ assets:
     bytes: 289212314
     url: https://github.com/simfeo/blender/releases/download/android-alpha-4/blender-full-turnip.apk
     sha256: 
-    downloads: 5292
+    downloads: 5297
   - name: blender-full.apk
     label: Full
     bytes: 286561495
     url: https://github.com/simfeo/blender/releases/download/android-alpha-4/blender-full.apk
     sha256: 
-    downloads: 9257
+    downloads: 9260
   - name: blender-lite-turnip.apk
     label: Lite, Turnip
     bytes: 205850330
@@ -30,7 +30,7 @@ assets:
     bytes: 203199511
     url: https://github.com/simfeo/blender/releases/download/android-alpha-4/blender-lite.apk
     sha256: 
-    downloads: 26427
+    downloads: 26440
 ---
 
 # Blender for Android: Alpha 4

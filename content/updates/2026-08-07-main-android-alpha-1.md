@@ -12,13 +12,13 @@ assets:
     bytes: 174096015
     url: https://github.com/simfeo/blender/releases/download/android-alpha-1/blender-full.apk
     sha256: 5afb85ec19ce4caa3d1ebba5f291ae707f0fcaf6c976338db71df35b95b91e96
-    downloads: 1837
+    downloads: 1840
   - name: blender-lite.apk
     label: Lite
     bytes: 120972559
     url: https://github.com/simfeo/blender/releases/download/android-alpha-1/blender-lite.apk
     sha256: c2d6009fb79ca8336e515f64e89a6ad2a232d0f2813c09e2b0561dff1d1f7490
-    downloads: 1026
+    downloads: 1031
 ---
 
 Blender 5.3.0 Alpha built for Android, as an unofficial port. Not affiliated with or endorsed by the Blender Foundation. The build supports Samsung S Pen

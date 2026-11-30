@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wide support moves to stable Blender 5.3.0 - Blender on Android</title>
-<meta name="description" content="Built from stable Blender 5.3.0 instead of an alpha, with the touch UI from upstream&#x27;s Android demo, a pen mode toggle, and fixes for Adreno 740, PowerVR and Vulkan 1.1 devices.">
+<meta name="description" content="Built from stable Blender 5.3.0 instead of an alpha, with the touch UI from upstream&#x27;s Android demo, a pen mode toggle, and fixes for Adreno 740, PowerVR and Vulkan 1.1 devices. A Turnip APK for Adreno is there as a fallback if the regular one misbehaves.">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +40,14 @@
         </div>
         <a class="btn btn--primary" href="https://github.com/simfeo/blender/releases/download/v5.3.0-android.20261129/blender-5.3.0-android.apk">Download <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="hash"><b>SHA-256</b>e45e0f11efc02684d2168357ccb0e5f6d0755188e5ea5d8847526bb02642a764</div>
+      </div>
+      <div class="file">
+        <div>
+          <div class="nm">blender-5.3.0-android-turnip.apk</div>
+          <div class="meta"><span><b>299.7 MiB</b></span><span>Full, Turnip</span></div>
+        </div>
+        <a class="btn btn--primary" href="https://github.com/simfeo/blender/releases/download/v5.3.0-android.20261129/blender-5.3.0-android-turnip.apk">Download <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="hash"><b>SHA-256</b>b62a56845c898cfe8175f91da43d3b6e3acf802ba2b0c1a736776a99f18a8674</div>
       </div></div>
       <div class="prose"><h2>Blender 5.3.0 for Android</h2>
 <p>Unofficial build of Blender 5.3.0 for Android, with extra fixes and workarounds aimed at running on as many devices as possible. It is not made or supported by the Blender Foundation.</p>
@@ -57,9 +65,12 @@
 <h3>Tested on</h3>
 <p>Galaxy S22 Ultra, Galaxy S23 (Adreno 740), Galaxy Tab S8 FE (Adreno 642L), Pixel 11 Pro (PowerVR).</p>
 <h3>Known issues</h3>
-<ul><li>Rotating the device or resizing the window can leave the layout wrong.</li><li>On Samsung devices with Auto Blocker enabled the APK won't install. Disable it while installing.</li><li>Mali-G57 with driver r32p1 (seen on Viewedge Tab 11): Grease Pencil strokes draw almost white and transparent instead of their color. Stroke shapes are correct.</li><li>On low-memory devices the full APK works, but takes more storage.</li></ul>
+<ul><li>Rotating the device or resizing the window can leave the layout wrong.</li><li>On Samsung devices with Auto Blocker enabled the APK won't install. Disable it while installing.</li><li>Mali-G57 with driver r32p1 (seen on Viewedge Tab 11): Grease Pencil strokes draw almost white and transparent instead of their color. Stroke shapes are correct.</li><li>Turnip uses about 100-150 MB more memory than the vendor driver, so on 4 GB devices it is closer to running out of memory.</li></ul>
 <h3>Download</h3>
-<p><code>blender-5.3.0-android.apk</code> (431 MB), SHA-256: <code>e45e0f11efc02684d2168357ccb0e5f6d0755188e5ea5d8847526bb02642a764</code></p>
+<div class="tablewrap"><table><thead><tr><th>APK</th><th>Contents</th></tr></thead><tbody><tr><td><code>blender-5.3.0-android.apk</code></td><td>Full Blender with the device's own Vulkan driver</td></tr><tr><td><code>blender-5.3.0-android-turnip.apk</code></td><td>Full Blender with Mesa's open-source Turnip driver for Adreno GPUs (experimental)</td></tr></tbody></table></div>
+<p>Use the Turnip APK only on Adreno devices, and only if the regular APK misbehaves there. Both are signed with the same key, so you can switch between them without uninstalling.</p>
+<p>SHA-256:</p>
+<ul><li><code>blender-5.3.0-android.apk</code> (431 MB): <code>e45e0f11efc02684d2168357ccb0e5f6d0755188e5ea5d8847526bb02642a764</code></li><li><code>blender-5.3.0-android-turnip.apk</code> (314 MB): <code>b62a56845c898cfe8175f91da43d3b6e3acf802ba2b0c1a736776a99f18a8674</code></li></ul>
 <h3>Thanks</h3>
 <ul><li><a href="https://projects.blender.org/Brainzman">Jonas Holzman</a>, who leads upstream Blender's official Android branch: this build runs on his SDL-based Android runtime and includes the touch UI from his demo branch.</li><li><a href="https://github.com/Toobe53">Toobe53</a> for the Galaxy Tab S9 investigation and the widget shadow shader (<a href="https://github.com/simfeo/blender/pull/1">#1</a>).</li><li><a href="https://github.com/Wanderson-Magalhaes">Wanderson Magalhaes</a> for the virtual keyboard, tool variants and touch scrolling.</li></ul>
 <p>This is not an official Blender build and is not supported by the Blender Foundation.</p></div>
