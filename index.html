@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blender on Android</title>
-<meta name="description" content="Two unofficial, experimental builds of Blender 5.3 Alpha for Android. Not affiliated with the Blender Foundation. arm64, Android 12 or newer, Vulkan required.">
+<meta name="description" content="Two unofficial builds of Blender 5.3.0 for Android. Not affiliated with the Blender Foundation. arm64, Android 12 or newer, Vulkan required.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,7 @@
       </ul>
       <div>
         <h1 class="headline">Blender<br>on<br><span class="thin">Android</span></h1>
-        <p class="standfirst">Wide support on 5.3.0 Alpha - Galaxy S24 build on 5.3.0 final - unofficial community port - experimental<br><b>Not affiliated with or endorsed by the Blender Foundation</b></p>
+        <p class="standfirst">Blender 5.3.0 - wide support and Galaxy S24 builds - unofficial community port<br><b>Not affiliated with or endorsed by the Blender Foundation</b></p>
         <div class="actions">
           <a class="btn btn--primary" href="#download">Download <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn" href="#builds">Compare the two builds <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -74,7 +74,7 @@
         <input type="checkbox" id="req-vk">
         <label for="req-vk">
           <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span><span class="t">A Vulkan driver</span><span class="d">Adreno, Mali and Xclipse all start as of alpha 3. Older Mali drivers draw stray triangles in alpha 4. There is no OpenGL path, so a device without Vulkan cannot start the app at all.</span></span>
+          <span><span class="t">A Vulkan driver</span><span class="d">Adreno, Mali, Xclipse and PowerVR all start, and Vulkan 1.1 drivers are supported. There is no OpenGL path, so a device without Vulkan cannot start the app at all.</span></span>
         </label>
       </div>
     </div>
@@ -93,18 +93,18 @@
     </div>
     <div class="tracks reveal">
       <article class="track">
-        <h3>Wide support<span class="status status--pre">Alpha 4</span></h3>
-        <div class="who">simfeo/blender &middot; android-alpha-4</div>
-        <p class="lede">The upstream port. Optimises for stability and for running on as many devices as possible, and ships in two sizes so weaker hardware is not left out.</p>
-        <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Full and Lite, each also with Turnip.</b> Lite drops Cycles, video and the exchange formats. The Turnip builds carry Mesa's open Adreno driver.</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Sound and working Cycles.</b> AAudio playback that follows headphones, denoising, and correct Principled BSDF lighting in alpha 4.</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>A startup log you can send.</b> Written even when the app closes immediately, so a failure leaves something behind.</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tested on Galaxy Tab S7 FE, Galaxy S22 Ultra and a Mali-G57 MC2.</span></li></ul>
-        <div class="foot"><div class="stat">Latest<b>26 Sep 2026</b></div><div class="stat">Sizes<b>194 / 196 / 273 / 276 MB</b></div><div class="stat">Downloads<b>34,783</b></div></div>
+        <h3>Wide support<span class="status status--rel">Stable 5.3.0</span></h3>
+        <div class="who">simfeo/blender &middot; v5.3.0-android.20261129</div>
+        <p class="lede">The upstream port. Optimises for stability and for running on as many devices as possible. Now built from Blender's own 5.3.0 release on top of upstream's official Android branch.</p>
+        <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Built from Blender 5.3.0 final.</b> Merged with the stable release, not an alpha. The build itself is still unofficial.</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Touch UI and a pen mode.</b> Modifier wheel, Quick Favorites and multi-finger gestures, with a toggle for whether fingers draw or navigate.</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Runs on more GPUs.</b> Fixes for Adreno 740, PowerVR and Vulkan 1.1 drivers, and smaller memory limits for 4 GB devices.</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tested on Galaxy S22 Ultra, Galaxy S23, Galaxy Tab S8 FE and Pixel 11 Pro.</span></li></ul>
+        <div class="foot"><div class="stat">Latest<b>29 Nov 2026</b></div><div class="stat">Size<b>411 MB</b></div><div class="stat">Downloads<b>49,281</b></div></div>
       </article>
       <article class="track">
         <h3>Everything on<span class="status status--rel">Stable 5.3.0</span></h3>
         <div class="who">Wanderson-Magalhaes/blender_for_android &middot; v5.3.0-android</div>
         <p class="lede">A fork of the upstream port that enables as much as it can and tunes the touch interface for one device. Now built from Blender's own 5.3.0 release rather than a preview, and tested on a Galaxy S24 Ultra.</p>
         <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Built from Blender 5.3.0 final.</b> The same source commit the Blender Foundation released, not a beta snapshot. The build itself is still unofficial.</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Keyboards and native audio.</b> Bluetooth and USB keyboards work, and timeline audio plays through the phone or headphones.</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>KTX2 textures and Gaussian splats.</b> glTF and GLB import and export with Basis Universal textures, and splat scenes import.</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Phone-sized chrome.</b> Menus, headers, toolbars and the properties column are enlarged for fingers.</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 21 19H3l9-15.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10v4m0 2.6v.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Made for the S24 Ultra and its Adreno 750. It may help on other devices, but Wide support covers far more of them.</span></li></ul>
-        <div class="foot"><div class="stat">Latest<b>11 Nov 2026</b></div><div class="stat">Size<b>238 MB</b></div><div class="stat">Downloads<b>13,559</b></div></div>
+        <div class="foot"><div class="stat">Latest<b>11 Nov 2026</b></div><div class="stat">Size<b>238 MB</b></div><div class="stat">Downloads<b>18,413</b></div></div>
       </article>
     </div>
   </div>
@@ -114,58 +114,34 @@
   <div class="wrap">
     <div class="shead reveal">
       <h2>Download</h2>
-      <p>Start with Lite unless you specifically need Cycles, video or the exchange formats. It is the one to use on mid-range hardware.</p>
+      <p>Wide support ships a single full APK. It runs on low-memory devices too, it just takes more storage.</p>
     </div>
     <div class="files reveal">
       <div class="file">
         <div>
-          <div class="nm">blender-lite.apk</div>
-          <div class="meta"><span>Wide support</span><span>android-alpha-4</span><span><b>193.8 MiB</b></span><span>26 Sep 2026</span><span>17,141 downloads</span></div>
-        </div>
-        <a class="btn btn--primary" href="https://github.com/simfeo/blender/releases/download/android-alpha-4/blender-lite.apk">Get Lite <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="hash none"><b>SHA-256</b>not published for this release &mdash; verify the signing certificate below instead</div>
-      </div>
-      <div class="file">
-        <div>
-          <div class="nm">blender-lite-turnip.apk</div>
-          <div class="meta"><span>Wide support</span><span>android-alpha-4</span><span><b>196.3 MiB</b></span><span>26 Sep 2026</span><span>2,722 downloads</span></div>
-        </div>
-        <a class="btn" href="https://github.com/simfeo/blender/releases/download/android-alpha-4/blender-lite-turnip.apk">Get Lite, Turnip <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="hash none"><b>SHA-256</b>not published for this release &mdash; verify the signing certificate below instead</div>
-      </div>
-      <div class="file">
-        <div>
           <div class="nm">blender-full-20261110-211729-6d26b11b.apk</div>
-          <div class="meta"><span>Everything on</span><span>v5.3.0-android</span><span><b>238.1 MiB</b></span><span>11 Nov 2026</span><span>598 downloads</span></div>
+          <div class="meta"><span>Everything on</span><span>v5.3.0-android</span><span><b>238.1 MiB</b></span><span>11 Nov 2026</span><span>5,240 downloads</span></div>
         </div>
-        <a class="btn" href="https://github.com/Wanderson-Magalhaes/blender_for_android/releases/download/v5.3.0-android/blender-full-20261110-211729-6d26b11b.apk">Get Full, Stable <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--primary" href="https://github.com/Wanderson-Magalhaes/blender_for_android/releases/download/v5.3.0-android/blender-full-20261110-211729-6d26b11b.apk">Get Full, Stable <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="hash"><b>SHA-256</b>6d26b11bda0b6773c692aa05cce6b841f6408df10c272a9b22c55a2086b31476</div>
       </div>
       <div class="file">
         <div>
-          <div class="nm">blender-full.apk</div>
-          <div class="meta"><span>Wide support</span><span>android-alpha-4</span><span><b>273.3 MiB</b></span><span>26 Sep 2026</span><span>6,866 downloads</span></div>
+          <div class="nm">blender-5.3.0-android.apk</div>
+          <div class="meta"><span>Wide support</span><span>v5.3.0-android.20261129</span><span><b>411.1 MiB</b></span><span>29 Nov 2026</span><span>2 downloads</span></div>
         </div>
-        <a class="btn" href="https://github.com/simfeo/blender/releases/download/android-alpha-4/blender-full.apk">Get Full, Alpha <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="hash none"><b>SHA-256</b>not published for this release &mdash; verify the signing certificate below instead</div>
-      </div>
-      <div class="file">
-        <div>
-          <div class="nm">blender-full-turnip.apk</div>
-          <div class="meta"><span>Wide support</span><span>android-alpha-4</span><span><b>275.8 MiB</b></span><span>26 Sep 2026</span><span>3,940 downloads</span></div>
-        </div>
-        <a class="btn" href="https://github.com/simfeo/blender/releases/download/android-alpha-4/blender-full-turnip.apk">Get Full, Turnip <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="hash none"><b>SHA-256</b>not published for this release &mdash; verify the signing certificate below instead</div>
+        <a class="btn" href="https://github.com/simfeo/blender/releases/download/v5.3.0-android.20261129/blender-5.3.0-android.apk">Get Full, Stable <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 21h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="hash"><b>SHA-256</b>e45e0f11efc02684d2168357ccb0e5f6d0755188e5ea5d8847526bb02642a764</div>
       </div>
     </div>
     <h3 class="minor">Installing</h3>
-    <ol class="steps reveal"><li><h4>Allow the install</h4><p>These do not come from Google Play, so Android will ask you to permit installation from an unknown source. Grant it to your browser or file manager.</p></li><li><h4>Check the certificate</h4><p>The upstream APKs are signed by the author. Alpha 4 uses the same key as alpha 3, so it installs over it as an update and keeps your preferences.</p></li><li><h4>Wait out the first launch</h4><p>Around 100 MB of runtime data unpacks once per install, showing only the splash screen. It is not frozen.</p></li></ol>
+    <ol class="steps reveal"><li><h4>Allow the install</h4><p>These do not come from Google Play, so Android will ask you to permit installation from an unknown source. Grant it to your browser or file manager.</p></li><li><h4>Check the certificate</h4><p>The upstream APKs are signed by the author. 5.3.0 uses the same key as alpha 4, so it installs over it as an update and keeps your preferences.</p></li><li><h4>Wait out the first launch</h4><p>Around 100 MB of runtime data unpacks once per install, showing only the splash screen. It is not frozen.</p></li></ol>
     <div class="notice reveal">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 21 19H3l9-15.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10v4m0 2.6v.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       <div>
         <h3>Signing certificate, upstream builds</h3>
         <p class="fingerprint">f8b590dac5a14b530936d8b68be05a77e60bb0a2e652d9d8d079d9c93cc0cc3b</p>
-        <p>This is an alpha. Back up your work. Auto-save now functions, so after an unexpected close use File, then Recover, then Auto Save.</p>
+        <p>These are unofficial builds. Back up your work. After an unexpected close use File, then Recover, then Auto Save.</p>
       </div>
     </div>
   </div>
@@ -178,6 +154,14 @@
       <p>What changed, why it was broken, and what is still known to be wrong. Written as the work happens.</p>
     </div>
     <div class="feed">
+      <article class="entry reveal">
+        <div class="when">29 Nov 2026<b>v5.3.0-android.20261129</b><span class="tag up">Wide support</span></div>
+        <div>
+          <h3><a href="updates/2026-11-29-main-v5-3-0-android-20261129/index.html">Wide support moves to stable Blender 5.3.0</a></h3>
+          <p>Built from stable Blender 5.3.0 instead of an alpha, with the touch UI from upstream's Android demo, a pen mode toggle, and fixes for Adreno 740, PowerVR and Vulkan 1.1 devices.</p>
+          <a class="more" href="updates/2026-11-29-main-v5-3-0-android-20261129/index.html">Read this update <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
       <article class="entry reveal">
         <div class="when">11 Nov 2026<b>v5.3.0-android</b><span class="tag dn">Everything on</span></div>
         <div>
@@ -193,16 +177,8 @@
           <p>Beta 2 was withdrawn and replaced by this render-validated APK. If you installed blender-full-20261029-183530.apk, replace it. This build corrects EEVEE viewport lighting and Cycles shading.</p>
           <a class="more" href="updates/2026-10-30-s24-v5-3-0-beta-2-1-android-20261029/index.html">Read this update <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-      </article>
-      <article class="entry reveal">
-        <div class="when">15 Oct 2026<b>v5.3.0-beta.1-android.20261014</b><span class="tag dn">Everything on</span></div>
-        <div>
-          <h3><a href="updates/2026-10-15-s24-v5-3-0-beta-1-android-20261014/index.html">Keyboards work, and the base moves to 5.3 Beta</a></h3>
-          <p>Bluetooth and USB keyboards are now usable in Blender on Android, which was the main goal of this build. It also moves onto a newer Blender 5.3 Beta base, imports Gaussian splats, and gets the online asset library working.</p>
-          <a class="more" href="updates/2026-10-15-s24-v5-3-0-beta-1-android-20261014/index.html">Read this update <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </div>
       </article></div>
-    <a class="btn allupdates" href="updates/index.html">All 9 updates <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn allupdates" href="updates/index.html">All 10 updates <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 </main>

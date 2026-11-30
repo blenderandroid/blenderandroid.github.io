@@ -14,13 +14,14 @@ release.
 ## The two branches
 
 The upstream port aims at stability and at running on as many devices as
-possible, and ships a full and a lite build. The downstream fork takes that work
+possible. The downstream fork takes that work
 and enables as much as it can, tuned and tested on a single device. Neither is
 better than the other; they make opposite trades.
 
 ## What to expect
 
-Every build here is an alpha. It runs, it renders, and it will have rough edges.
+Both builds are made from Blender 5.3.0, but they are unofficial. They run,
+they render, and they will have rough edges.
 Back up your work.
 
 ## Credit

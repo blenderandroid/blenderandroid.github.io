@@ -2,10 +2,10 @@
 # Per-release facts live in content/updates/*.md instead.
 
 title: Blender on Android
-description: "Two unofficial, experimental builds of Blender 5.3 Alpha for Android. Not affiliated with the Blender Foundation. arm64, Android 12 or newer, Vulkan required."
+description: "Two unofficial builds of Blender 5.3.0 for Android. Not affiliated with the Blender Foundation. arm64, Android 12 or newer, Vulkan required."
 url: https://blenderandroid.github.io
 
-standfirst: "Wide support on 5.3.0 Alpha - Galaxy S24 build on 5.3.0 final - unofficial community port - experimental"
+standfirst: "Blender 5.3.0 - wide support and Galaxy S24 builds - unofficial community port"
 disclaimer: Not affiliated with or endorsed by the Blender Foundation
 licence: Blender is released under the GNU GPL
 
@@ -25,8 +25,8 @@ builds_lede: >
   the better one. Pick the trade that matches your device.
 
 download_lede: >
-  Start with Lite unless you specifically need Cycles, video or the exchange
-  formats. It is the one to use on mid-range hardware.
+  Wide support ships a single full APK. It runs on low-memory devices too,
+  it just takes more storage.
 
 updates_lede: >
   What changed, why it was broken, and what is still known to be wrong.
@@ -35,8 +35,8 @@ updates_lede: >
 signing_fingerprint: f8b590dac5a14b530936d8b68be05a77e60bb0a2e652d9d8d079d9c93cc0cc3b
 
 alpha_note: >
-  This is an alpha. Back up your work. Auto-save now functions, so after an
-  unexpected close use File, then Recover, then Auto Save.
+  These are unofficial builds. Back up your work. After an unexpected close use
+  File, then Recover, then Auto Save.
 
 requirements:
   - id: arm
@@ -53,37 +53,37 @@ requirements:
     label: Graphics
     value: "Vulkan, no fallback"
     check: A Vulkan driver
-    detail: "Adreno, Mali and Xclipse all start as of alpha 3. Older Mali drivers draw stray triangles in alpha 4. There is no OpenGL path, so a device without Vulkan cannot start the app at all."
+    detail: "Adreno, Mali, Xclipse and PowerVR all start, and Vulkan 1.1 drivers are supported. There is no OpenGL path, so a device without Vulkan cannot start the app at all."
 
 install_steps:
   - title: Allow the install
     text: "These do not come from Google Play, so Android will ask you to permit installation from an unknown source. Grant it to your browser or file manager."
   - title: Check the certificate
-    text: "The upstream APKs are signed by the author. Alpha 4 uses the same key as alpha 3, so it installs over it as an update and keeps your preferences."
+    text: "The upstream APKs are signed by the author. 5.3.0 uses the same key as alpha 4, so it installs over it as an update and keeps your preferences."
   - title: Wait out the first launch
     text: "Around 100 MB of runtime data unpacks once per install, showing only the splash screen. It is not frozen."
 
 tracks:
   main:
     name: Wide support
-    status: Alpha 4
-    released: false
+    status: Stable 5.3.0
+    released: true
     repo: simfeo/blender
     repo_url: https://github.com/simfeo/blender
     releases_url: https://github.com/simfeo/blender/releases
     lede: >
       The upstream port. Optimises for stability and for running on as many
-      devices as possible, and ships in two sizes so weaker hardware is not
-      left out.
+      devices as possible. Now built from Blender's own 5.3.0 release on top
+      of upstream's official Android branch.
     points:
-      - lead: Full and Lite, each also with Turnip.
-        text: Lite drops Cycles, video and the exchange formats. The Turnip builds carry Mesa's open Adreno driver.
-      - lead: Sound and working Cycles.
-        text: AAudio playback that follows headphones, denoising, and correct Principled BSDF lighting in alpha 4.
-      - lead: A startup log you can send.
-        text: Written even when the app closes immediately, so a failure leaves something behind.
+      - lead: Built from Blender 5.3.0 final.
+        text: Merged with the stable release, not an alpha. The build itself is still unofficial.
+      - lead: Touch UI and a pen mode.
+        text: Modifier wheel, Quick Favorites and multi-finger gestures, with a toggle for whether fingers draw or navigate.
+      - lead: Runs on more GPUs.
+        text: Fixes for Adreno 740, PowerVR and Vulkan 1.1 drivers, and smaller memory limits for 4 GB devices.
       - lead: ""
-        text: Tested on Galaxy Tab S7 FE, Galaxy S22 Ultra and a Mali-G57 MC2.
+        text: Tested on Galaxy S22 Ultra, Galaxy S23, Galaxy Tab S8 FE and Pixel 11 Pro.
   s24:
     name: Everything on
     status: Stable 5.3.0

@@ -12,13 +12,13 @@ assets:
     bytes: 284964004
     url: https://github.com/simfeo/blender/releases/download/android-alpha-2/blender-full.apk
     sha256: 
-    downloads: 157
+    downloads: 182
   - name: blender-lite.apk
     label: Lite
     bytes: 202154763
     url: https://github.com/simfeo/blender/releases/download/android-alpha-2/blender-lite.apk
     sha256: 
-    downloads: 100
+    downloads: 115
 ---
 
 # Blender 5.3.0 Alpha for Android
