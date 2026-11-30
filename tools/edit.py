@@ -71,6 +71,7 @@ LABELS = {
     "alpha_note": "Alpha warning",
     "name": "Name",
     "lede": "Description",
+    "download_note": "Warning on its download row",
     "value": "Short value",
     "check": "Checklist heading",
     "detail": "Checklist explanation",

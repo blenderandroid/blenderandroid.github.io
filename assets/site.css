@@ -5,6 +5,7 @@
   --lilac:#6a6cf6;
   --mist:#bfd2ff;
   --ember:#ff6a3d;
+  --amber:#ffc24a;
 
   --text:#dfe8ff;
   --text-dim:#8f9dc4;
@@ -201,6 +202,8 @@ h2{
 .track li{display:flex;gap:12px;font-size:14.5px;line-height:1.55;color:var(--text-dim)}
 .track li svg{flex:none;margin-top:3px;color:var(--text-faint)}
 .track li b{color:var(--text);font-weight:600}
+.track li.warn{color:var(--amber);padding:12px 14px;border:1px solid rgba(255,194,74,.4);background:rgba(255,194,74,.07)}
+.track li.warn svg{color:var(--amber)}
 .track .foot{margin-top:auto;padding-top:24px;border-top:1px solid var(--rule-soft);display:flex;flex-wrap:wrap;gap:22px}
 .stat{font:var(--label);letter-spacing:var(--track);text-transform:uppercase;color:var(--text-faint)}
 .stat b{display:block;font:600 15px/1.3 var(--mono);letter-spacing:.05em;color:var(--text);margin-top:6px}
@@ -217,6 +220,9 @@ h2{
 .hash b{color:var(--text-dim);font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin-right:10px;white-space:nowrap}
 .hash.none{font-family:var(--display);font-size:14px;letter-spacing:0;color:var(--text-faint)}
 .hash.none b{font-family:var(--mono);font-size:11.5px}
+.file--warn{box-shadow:inset 3px 0 0 var(--amber)}
+.file .note{margin-top:12px;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--amber)}
+.file .note svg{flex:none;margin-top:2px}
 @media(max-width:640px){.file{grid-template-columns:1fr}}
 
 .steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft)}

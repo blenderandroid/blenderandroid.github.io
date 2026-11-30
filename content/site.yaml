@@ -98,7 +98,11 @@ tracks:
       A fork of the upstream port that enables as much as it can and tunes the
       touch interface for one device. Now built from Blender's own 5.3.0
       release rather than a preview, and tested on a Galaxy S24 Ultra.
+    download_note: Made for the Galaxy S24 Ultra. On other devices, use Wide support.
     points:
+      - lead: ""
+        text: Made for the S24 Ultra and its Adreno 750. It may help on other devices, but Wide support covers far more of them.
+        warn: true
       - lead: Built from Blender 5.3.0 final.
         text: The same source commit the Blender Foundation released, not a beta snapshot. The build itself is still unofficial.
       - lead: Keyboards and native audio.
@@ -107,6 +111,3 @@ tracks:
         text: glTF and GLB import and export with Basis Universal textures, and splat scenes import.
       - lead: Phone-sized chrome.
         text: Menus, headers, toolbars and the properties column are enlarged for fingers.
-      - lead: ""
-        text: Made for the S24 Ultra and its Adreno 750. It may help on other devices, but Wide support covers far more of them.
-        warn: true

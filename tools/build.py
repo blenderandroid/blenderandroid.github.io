@@ -759,8 +759,9 @@ def builds_section(site, latest, updates):
         bullets = []
         for b in track.get("points", []):
             icon = ICON_WARN if b.get("warn") else ICON_CHECK
+            cls = ' class="warn"' if b.get("warn") else ""
             lead = ('<b>%s</b> ' % _esc(b["lead"])) if b.get("lead") else ""
-            bullets.append("<li>%s<span>%s%s</span></li>" % (icon, lead, _esc(b["text"])))
+            bullets.append("<li%s>%s<span>%s%s</span></li>" % (cls, icon, lead, _esc(b["text"])))
         sizes = ""
         if u and u.assets:
             vals = sorted(int(a["bytes"]) for a in u.assets if a.get("bytes"))
@@ -831,14 +832,14 @@ def file_rows(site, latest, depth=0):
     rows = []
     order = list(site.get("tracks", {}).items())
     files = []
+    # Track order from site.yaml, then each post's own asset order, so the
+    # regular APK leads its Turnip variant and gets the primary button.
     for track_id, track in order:
         u = latest.get(track_id)
         if not u:
             continue
         for a in u.assets:
             files.append((track, u, a))
-    # smallest first: the recommended starting point leads
-    files.sort(key=lambda f: int(f[2].get("bytes") or 0))
 
     # Two tracks can ship the same label, and then every button reads "Get Full".
     # Where that happens, name the track so the buttons stay tellable apart.
@@ -858,16 +859,21 @@ def file_rows(site, latest, depth=0):
         meta = [track["name"], u.tag, "<b>%s</b>" % mib(a.get("bytes")), u.date_label()]
         if a.get("downloads"):
             meta.append("{:,} downloads".format(int(a["downloads"])))
+        note = track.get("download_note")
+        note_html = ('<div class="note">%s<span>%s</span></div>' % (ICON_WARN, _esc(note))
+                     if note else "")
         rows.append("""
-      <div class="file">
+      <div class="file%(warncls)s">
         <div>
           <div class="nm">%(name)s</div>
-          <div class="meta">%(meta)s</div>
+          <div class="meta">%(meta)s</div>%(note)s
         </div>
         <a class="btn%(primary)s" href="%(url)s">%(label)s %(dl)s</a>
         %(hash)s
       </div>""" % {
             "name": _esc(a["name"]),
+            "warncls": " file--warn" if note else "",
+            "note": note_html,
             "meta": "".join("<span>%s</span>" % m for m in meta),
             "primary": primary,
             "url": html.escape(a.get("url") or u.release_url, quote=True),
