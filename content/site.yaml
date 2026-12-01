@@ -2,10 +2,10 @@
 # Per-release facts live in content/updates/*.md instead.
 
 title: Blender on Android
-description: "Two unofficial builds of Blender 5.3.0 for Android. Not affiliated with the Blender Foundation. arm64, Android 12 or newer, Vulkan required."
+description: "Two unofficial builds of Blender 5.3 for Android. Not affiliated with the Blender Foundation. arm64, Android 12 or newer, Vulkan required."
 url: https://blenderandroid.github.io
 
-standfirst: "Blender 5.3.0 - wide support and Galaxy S24 builds - unofficial community port"
+standfirst: "Blender 5.3 - wide support and Galaxy S24 builds - unofficial community port"
 disclaimer: Not affiliated with or endorsed by the Blender Foundation
 licence: Blender is released under the GNU GPL
 
@@ -86,25 +86,25 @@ tracks:
       - lead: A Turnip fallback for Adreno.
         text: Carries Mesa's open Adreno driver, for devices where the regular APK misbehaves.
       - lead: ""
-        text: Tested on Galaxy S22 Ultra, Galaxy S23, Galaxy Tab S8 FE and Pixel 11 Pro.
+        text: Tested on Galaxy S22 Ultra, Galaxy S23, Galaxy Tab S8 FE, Pixel 11 Pro and the Viewedge Tab 11 Drawing Tablet.
   s24:
     name: Everything on
-    status: Stable 5.3.0
-    released: true
+    status: 5.3.1 WiP
+    released: false
     repo: Wanderson-Magalhaes/blender_for_android
     repo_url: https://github.com/Wanderson-Magalhaes/blender_for_android
     releases_url: https://github.com/Wanderson-Magalhaes/blender_for_android/releases
     lede: >
       A fork of the upstream port that enables as much as it can and tunes the
-      touch interface for one device. Now built from Blender's own 5.3.0
-      release rather than a preview, and tested on a Galaxy S24 Ultra.
+      touch interface for one device. Now built ahead of Blender 5.3.1, which
+      is not released yet, and tested on a Galaxy S24 Ultra.
     download_note: Made for the Galaxy S24 Ultra. On other devices, use Wide support.
     points:
       - lead: ""
         text: Made for the S24 Ultra and its Adreno 750. It may help on other devices, but Wide support covers far more of them.
         warn: true
-      - lead: Built from Blender 5.3.0 final.
-        text: The same source commit the Blender Foundation released, not a beta snapshot. The build itself is still unofficial.
+      - lead: Built from Blender 5.3.1 work in progress.
+        text: Ahead of the Blender Foundation's 5.3.1 release, with EEVEE cast shadows restored on Adreno. The build itself is unofficial.
       - lead: Keyboards and native audio.
         text: Bluetooth and USB keyboards work, and timeline audio plays through the phone or headphones.
       - lead: KTX2 textures and Gaussian splats.

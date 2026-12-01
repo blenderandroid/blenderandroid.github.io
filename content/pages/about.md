@@ -20,7 +20,7 @@ better than the other; they make opposite trades.
 
 ## What to expect
 
-Both builds are made from Blender 5.3.0, but they are unofficial. They run,
+Both builds are made from Blender 5.3, but they are unofficial. They run,
 they render, and they will have rough edges.
 Back up your work.
 
